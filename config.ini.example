@@ -1,0 +1,17 @@
+[mysql]
+host = localhost
+port = 3306
+user = your_mysql_user
+password = CHANGE_ME
+database = commercial_pharma_scd2
+
+[paths]
+log_dir = logs
+log_prefix = commercial_pharma_scd2
+
+[etl]
+data_dir = data
+day1_hcp_file = src_hcp_master_day1.csv
+day2_hcp_file = src_hcp_master_day2.csv
+product_file = src_product_master.csv
+rx_file = src_rx_sales.csv

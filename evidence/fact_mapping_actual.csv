@@ -1,0 +1,4 @@
+rx_id,rx_date,hcp_sk,hcp_id,territory_code,tier
+RX-1001,2026-12-01,1,HCP-001,SOUTH-T1,Gold
+RX-1009,2026-12-06,9,HCP-001,SOUTH-T3,Platinum
+RX-1011,2026-12-06,-1,UNKNOWN,UNASSIGNED,Standard

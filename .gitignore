@@ -1,0 +1,38 @@
+# Local databases and exports
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Runtime logs and caches
+logs/*
+!logs/.gitkeep
+__pycache__/
+*.py[cod]
+
+# Local credentials; commit config.ini.example instead
+config.ini  
+.env
+
+# Environment-provided Modernize hooks are not project source
+.github/modernize/
+
+
+# Database credentials
+config.ini
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Logs
+logs/
+*.log
+
+# Local database
+*.db
+
+# IDE settings
+.vscode/

@@ -1,0 +1,2 @@
+table_id,max_created_date,max_modified_date,stage
+Dim_HCP,2026-12-01 09:10:00,2026-12-01 11:00:00,EXPECTED after Day 1 before Day 2 (not executed)

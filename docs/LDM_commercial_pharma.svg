@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<defs><style>text{font-family:Arial,sans-serif;fill:#111}.title{font-size:32px;font-weight:bold}.head{font-size:22px;font-weight:bold}.body{font-size:18px}.label{font-size:15px;font-weight:bold}</style></defs>
+<rect width="1500" height="1000" fill="#fff"/><text x="750" y="58" text-anchor="middle" class="title">LOGICAL DATA MODEL (LDM)</text>
+<!-- The logical subject areas map directly to the three business tables in the PDM. -->
+<g fill="#cbd5df" stroke="#111" stroke-width="4">
+<rect x="105" y="180" width="390" height="530"/><line x1="105" y1="240" x2="495" y2="240"/>
+<rect x="1005" y="180" width="390" height="370"/><line x1="1005" y1="240" x2="1395" y2="240"/>
+<rect x="555" y="650" width="390" height="300"/><line x1="555" y1="710" x2="945" y2="710"/>
+</g>
+<text x="300" y="220" text-anchor="middle" class="head">HCP</text>
+<text x="135" y="285" class="body">HCP_ID</text><text x="135" y="325" class="body">NPI</text><text x="135" y="365" class="body">Name</text><text x="135" y="405" class="body">Specialty, clinic city</text><text x="135" y="445" class="body">Territory, tier</text><text x="135" y="485" class="body">Email</text><text x="135" y="525" class="body">Effective start / end</text><text x="135" y="565" class="body">Current status</text><text x="135" y="605" class="body">Load timestamp (load_db)</text><text x="135" y="655" class="label">Profile changes retain history</text><text x="135" y="685" class="body">(SCD Type 2)</text>
+<text x="1200" y="220" text-anchor="middle" class="head">Product</text>
+<text x="1035" y="285" class="body">Product_ID</text><text x="1035" y="325" class="body">Brand name</text><text x="1035" y="365" class="body">Therapeutic area</text><text x="1035" y="405" class="body">Unit price, rebate</text><text x="1035" y="445" class="body">Launch date, year</text><text x="1035" y="485" class="body">Load timestamp (load_db)</text>
+<text x="750" y="690" text-anchor="middle" class="head">Prescription Sale</text><text x="585" y="755" class="body">RX_ID, prescription date</text><text x="585" y="795" class="body">TRx and NRx quantities</text><text x="585" y="835" class="body">Gross, discount, net sales</text><text x="585" y="875" class="body">Load timestamp (load_db)</text><text x="585" y="910" class="label">One row per prescription transaction</text>
+<!-- one HCP can have many prescription transactions -->
+<path d="M300 710 V770 H550" fill="none" stroke="#111" stroke-width="3"/><path d="M530 757 L550 770 L530 783 M540 750 V790" fill="none" stroke="#111" stroke-width="3"/><text x="315" y="745" class="label">1</text><text x="525" y="748" class="label">many</text>
+<!-- one product can appear in many prescription transactions -->
+<path d="M1200 550 V800 H950" fill="none" stroke="#111" stroke-width="3"/><path d="M970 787 L950 800 L970 813 M960 780 V820" fill="none" stroke="#111" stroke-width="3"/><text x="1215" y="585" class="label">1</text><text x="955" y="780" class="label">many</text>
+<text x="750" y="955" text-anchor="middle" class="body">These business entities correspond to Dim_HCP, Dim_Product, and Fact_Rx_Sales in the PDM.</text>
+</svg>

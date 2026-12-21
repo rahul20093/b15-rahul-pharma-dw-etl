@@ -1,0 +1,39 @@
+Target Table,Target Column,Source Column,Transformation / Rule
+Dim_HCP,hcp_sk,System Generated,INTEGER surrogate; unknown record key -1
+Dim_HCP,hcp_id,hcp_id,Trim uppercase; per-batch dedupe by latest modified_date
+Dim_HCP,npi,npi,Trim uppercase; blank to UNKNOWN
+Dim_HCP,full_name,full_name,Collapse whitespace trim title case strip trailing punctuation; blank to Unknown
+Dim_HCP,specialty,specialty,Collapse and trim whitespace uppercase; blank to GENERAL PRACTICE
+Dim_HCP,clinic_city,clinic_city,Collapse and trim whitespace title case; blank to Unknown
+Dim_HCP,territory_code,territory_code,Trim uppercase; blank to UNASSIGNED
+Dim_HCP,tier,tier,Collapse and trim whitespace title case; blank to Standard
+Dim_HCP,email,email,Trim lowercase validate syntax; invalid or blank to not_provided@unknown.com
+Dim_HCP,eff_start_date,created_date / event,Day 1 source creation time; SCD2 changes at 2026-12-06 00:00:00
+Dim_HCP,eff_end_date,Derived,Current 9999-12-31 23:59:59; superseded version closes 2026-12-05 23:59:59
+Dim_HCP,is_current,Derived,True for current version and false for expired
+Dim_HCP,created_date,created_date,Parse YYYY-MM-DD HH:MM:SS
+Dim_HCP,modified_date,modified_date,Parse YYYY-MM-DD HH:MM:SS
+Dim_HCP,load_db,Database Generated,DATETIME timestamp assigned at row insertion
+Dim_Product,product_sk,System Generated,INTEGER surrogate key
+Dim_Product,product_id,product_id,Trim uppercase; product natural key; SCD1 upsert
+Dim_Product,brand_name,brand_name,Collapse whitespace trim title case
+Dim_Product,therapeutic_area,therapeutic_area,Collapse whitespace trim uppercase
+Dim_Product,unit_price,unit_price,Positive decimal rounded to 2 places
+Dim_Product,rebate_pct,rebate_pct,Decimal percentage; null or blank to 0.00
+Dim_Product,launch_date,launch_date,ISO date YYYY-MM-DD
+Dim_Product,launch_year,launch_date,Year extracted from launch_date
+Dim_Product,load_db,Database Generated,DATETIME timestamp assigned at row insertion
+Fact_Rx_Sales,rx_id,rx_id,Trim uppercase transaction natural primary key
+Fact_Rx_Sales,rx_date,rx_date,ISO date YYYY-MM-DD
+Fact_Rx_Sales,hcp_sk,hcp_id + rx_date,Point-in-time SCD2 lookup inclusive; unmatched provider to -1
+Fact_Rx_Sales,product_sk,product_id,Lookup product surrogate key; missing product fails load
+Fact_Rx_Sales,trx_qty,trx_qty,Positive integer total prescriptions
+Fact_Rx_Sales,nrx_qty,nrx_qty,Positive integer no greater than trx_qty
+Fact_Rx_Sales,gross_sales_amt,Derived,Round trx_qty times product unit_price to 2 decimals
+Fact_Rx_Sales,discount_amt,Derived,Round gross_sales_amt times rebate_pct / 100 to 2 decimals
+Fact_Rx_Sales,net_sales_amt,Derived,Gross amount less discount amount
+Fact_Rx_Sales,nrx_pct,Derived,Round nrx_qty times 100 / trx_qty to 2 decimals; safe divide
+Fact_Rx_Sales,load_db,Database Generated,DATETIME timestamp assigned at row insertion
+control_table,max_created_date,created_date,Maximum created timestamp processed in HCP source batch
+control_table,max_modified_date,modified_date,Maximum modified timestamp processed in HCP source batch
+control_table,load_db,Database Generated,DATETIME timestamp assigned at row insertion

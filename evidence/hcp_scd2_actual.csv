@@ -1,0 +1,5 @@
+hcp_sk,hcp_id,territory_code,tier,is_current,eff_start_date,eff_end_date
+1,HCP-001,SOUTH-T1,Gold,0,2026-12-01 08:00:00,2026-12-05 23:59:59
+9,HCP-001,SOUTH-T3,Platinum,1,2026-12-06 00:00:00,9999-12-31 23:59:59
+3,HCP-003,WEST-T1,Gold,0,2026-12-01 08:20:00,2026-12-05 23:59:59
+10,HCP-003,WEST-T2,Gold,1,2026-12-06 00:00:00,9999-12-31 23:59:59
