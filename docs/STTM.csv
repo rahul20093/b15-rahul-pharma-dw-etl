@@ -29,8 +29,8 @@ Fact_Rx_Sales,hcp_sk,hcp_id + rx_date,Point-in-time SCD2 lookup inclusive; unmat
 Fact_Rx_Sales,product_sk,product_id,Lookup product surrogate key; missing product fails load
 Fact_Rx_Sales,trx_qty,trx_qty,Positive integer total prescriptions
 Fact_Rx_Sales,nrx_qty,nrx_qty,Positive integer no greater than trx_qty
-Fact_Rx_Sales,gross_sales_amt,Derived,Round trx_qty times product unit_price to 2 decimals
-Fact_Rx_Sales,discount_amt,Derived,Round gross_sales_amt times rebate_pct / 100 to 2 decimals
+Fact_Rx_Sales,gross_sales_amt,src_rx_sales.trx_qty + unit_price,Round trx_qty times transaction unit_price to 2 decimals
+Fact_Rx_Sales,discount_amt,src_rx_sales.discount_amt,Round source transaction discount to 2 decimals
 Fact_Rx_Sales,net_sales_amt,Derived,Gross amount less discount amount
 Fact_Rx_Sales,nrx_pct,Derived,Round nrx_qty times 100 / trx_qty to 2 decimals; safe divide
 Fact_Rx_Sales,load_db,Database Generated,DATETIME timestamp assigned at row insertion

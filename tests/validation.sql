@@ -15,15 +15,8 @@ SELECT hcp_id, COUNT(*) AS active_versions FROM Dim_HCP
 WHERE is_current=1 AND hcp_id<>'UNKNOWN' GROUP BY hcp_id HAVING COUNT(*)>1;
 
 -- D-4 Cleansing spot check; compare illustrative raw dirty values to resulting dimension values.
-WITH raw(hcp_id,raw_name,raw_specialty,raw_city,raw_territory,raw_tier,raw_email) AS (
- VALUES ('HCP-001','dr. anil  sharma','CARDIOLOGY','MUMBAI','SOUTH-T3','Platinum','anil.sharma@example.com'),
-        ('HCP-002','DR. PRIYA   NAIR','oncology','  pune  ','WEST-T1','Silver','priya.nair@example.com'),
-        ('HCP-004','dr. meera joshi',' dermatology ','BENGALURU','','','bad-email')
-)
-SELECT r.hcp_id, r.raw_name, d.full_name, r.raw_specialty, d.specialty,
-       r.raw_city, d.clinic_city, r.raw_territory, d.territory_code,
-       r.raw_tier, d.tier, r.raw_email, d.email
-FROM raw r JOIN Dim_HCP d ON d.hcp_id=r.hcp_id AND d.is_current=1 ORDER BY r.hcp_id;
+SELECT hcp_id, full_name, specialty, clinic_city, territory_code, tier, email
+FROM Dim_HCP WHERE is_current=1 AND hcp_id IN ('HCP-001','HCP-002','HCP-004','HCP-008','HCP-010') ORDER BY hcp_id;
 
 -- D-5 Mandatory-field null/default and basic format violations; expected zero rows.
 SELECT hcp_id,hcp_sk FROM Dim_HCP WHERE

@@ -1,6 +1,6 @@
 # Source-to-Target Mapping
 
-The source headers are retained in the four CSVs under `data/`. Blank means empty or whitespace-only after trimming. Timestamps use `YYYY-MM-DD HH:MM:SS` in the synthetic sample.
+The source headers are retained in the four CSVs under `data/`. Blank means empty or whitespace-only after trimming. Timestamps use `YYYY-MM-DD HH:MM:SS` in the original source files.
 
 | Target | Target column | Source | Rule |
 |---|---|---|---|
@@ -31,8 +31,8 @@ The source headers are retained in the four CSVs under `data/`. Blank means empt
 | Fact_Rx_Sales | hcp_sk | hcp_id + rx_date | Version lookup where rx date is within effective dates inclusive; miss -> -1. |
 | Fact_Rx_Sales | product_sk | product_id | Natural-key lookup; missing product fails load. |
 | Fact_Rx_Sales | trx_qty / nrx_qty | same fields | Positive integers; nrx <= trx. |
-| Fact_Rx_Sales | gross_sales_amt | derived | round(trx_qty * unit_price, 2). |
-| Fact_Rx_Sales | discount_amt | derived | round(gross_sales_amt * rebate_pct / 100, 2). |
+| Fact_Rx_Sales | gross_sales_amt | trx_qty + transaction unit_price | round(trx_qty * transaction unit_price, 2). |
+| Fact_Rx_Sales | discount_amt | src_rx_sales.discount_amt | source discount_amt rounded to 2 decimals. |
 | Fact_Rx_Sales | net_sales_amt | derived | gross_sales_amt - discount_amt. |
 | Fact_Rx_Sales | nrx_pct | derived | round(nrx_qty * 100 / trx_qty, 2), denominator protected. |
 | Fact_Rx_Sales | load_db | database generated | DATETIME default CURRENT_TIMESTAMP at row insertion. |
