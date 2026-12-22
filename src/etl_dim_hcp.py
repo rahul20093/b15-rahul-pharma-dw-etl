@@ -189,13 +189,17 @@ def initialize(conn, reset):
             for t in ("Fact_Rx_Sales", "Dim_Product", "control_table", "Dim_HCP"):
                 cur.execute(f"DROP TABLE IF EXISTS {t}")
         for stmt in (
-            (ROOT / "ddl" / "schema.sql").read_text(encoding="utf-8-sig").split(";")
+            (ROOT / "ddl" / "01_create_tables.sql")
+            .read_text(encoding="utf-8-sig")
+            .split(";")
         ):
             q = stmt.strip()
             if q and not q.upper().startswith(("CREATE DATABASE", "USE ")):
                 cur.execute(q)
         for stmt in (
-            (ROOT / "ddl" / "seed.sql").read_text(encoding="utf-8-sig").split(";")
+            (ROOT / "ddl" / "02_seed_control.sql")
+            .read_text(encoding="utf-8-sig")
+            .split(";")
         ):
             q = stmt.strip()
             if q and not q.upper().startswith("USE "):
